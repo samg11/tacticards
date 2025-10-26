@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flashcard Learning App</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Home Screen -->
+        <div id="home-screen" class="screen active">
+            <div class="header">
+                <h1>Flashcard Learning System</h1>
+                <button id="create-set-btn" class="btn btn-primary">Create New Set</button>
+            </div>
+            
+            <div class="sets-container">
+                <h2>Your Flashcard Sets</h2>
+                <div id="sets-list" class="sets-list">
+                    <!-- Sets will be dynamically loaded here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Create/Edit Set Screen -->
+        <div id="edit-screen" class="screen">
+            <div class="header">
+                <button id="back-to-home" class="btn btn-secondary">← Back</button>
+                <h2 id="edit-screen-title">Create New Set</h2>
+            </div>
+            
+            <div class="edit-container">
+                <div class="form-group">
+                    <label for="set-title">Set Title</label>
+                    <input type="text" id="set-title" placeholder="Enter set title..." class="input">
+                </div>
+                
+                <div class="cards-editor">
+                    <div class="cards-editor-header">
+                        <h3>Flashcards</h3>
+                        <button id="add-card-btn" class="btn btn-primary">Add Card</button>
+                    </div>
+                    
+                    <div id="cards-list" class="cards-edit-list">
+                        <!-- Cards will be dynamically added here -->
+                    </div>
+                </div>
+                
+                <div class="form-actions">
+                    <button id="save-set-btn" class="btn btn-success">Save Set</button>
+                    <button id="cancel-edit-btn" class="btn btn-secondary">Cancel</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Learn Screen -->
+        <div id="learn-screen" class="screen">
+            <div class="header">
+                <button id="back-from-learn" class="btn btn-secondary">← Back</button>
+                <h2 id="learn-set-title">Learn Mode</h2>
+                <button id="learn-settings-btn" class="btn btn-info">⚙️ Settings</button>
+            </div>
+            
+            <!-- Learn Settings Modal -->
+            <div id="learn-settings-modal" class="modal">
+                <div class="modal-content">
+                    <h3>Learn Mode Settings</h3>
+                    <div class="settings-group">
+                        <label>
+                            <input type="checkbox" id="setting-answer-with">
+                            Answer with Terms (instead of definitions)
+                        </label>
+                    </div>
+                    <div class="modal-actions">
+                        <button id="save-settings-btn" class="btn btn-primary">Save Settings</button>
+                        <button id="close-settings-btn" class="btn btn-secondary">Cancel</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="learn-container">
+                <!-- Round Progress -->
+                <div class="round-info">
+                    <div class="round-header">
+                        <span id="round-number">Round 1</span>
+                        <span id="cards-remaining">10 cards remaining</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div id="progress-fill" class="progress-fill"></div>
+                    </div>
+                </div>
+                
+                <!-- Question Container -->
+                <div id="question-container" class="question-container">
+                    <div class="question-header">
+                        <div class="question-type-badge" id="question-type-badge">Multiple Choice</div>
+                        <div class="mastery-indicator" id="mastery-indicator">
+                            <span class="mastery-label">Mastery Progress:</span>
+                            <div class="mastery-bar">
+                                <div class="mastery-fill" id="mastery-fill"></div>
+                            </div>
+                            <span class="mastery-percent" id="mastery-percent">0%</span>
+                        </div>
+                    </div>
+                    
+                    <div class="question-prompt" id="question-prompt">
+                        What is the definition of <strong id="question-term">term</strong>?
+                    </div>
+                    
+                    <!-- Multiple Choice -->
+                    <div id="mc-options" class="mc-options">
+                        <!-- Options will be dynamically added -->
+                    </div>
+                    
+                    <!-- True/False -->
+                    <div id="tf-options" class="tf-options" style="display: none;">
+                        <button class="tf-btn" data-answer="true">True</button>
+                        <button class="tf-btn" data-answer="false">False</button>
+                    </div>
+                    
+                    <!-- Written Answer -->
+                    <div id="written-input" class="written-input" style="display: none;">
+                        <input type="text" id="written-answer" class="input" placeholder="Type your answer...">
+                        <button id="submit-written-btn" class="btn btn-primary">Submit</button>
+                    </div>
+                    
+                    <!-- Feedback -->
+                    <div id="feedback-container" class="feedback-container" style="display: none;">
+                        <div class="feedback-message" id="feedback-message"></div>
+                        <div class="correct-answer" id="correct-answer-display"></div>
+                        <button id="continue-btn" class="btn btn-primary">Continue</button>
+                    </div>
+                </div>
+                
+                <!-- Completion Screen -->
+                <div id="completion-screen" class="completion-screen" style="display: none;">
+                    <div class="completion-icon">🎉</div>
+                    <h2 id="completion-title">Round Complete!</h2>
+                    <p id="completion-message"></p>
+                    
+                    <div class="completion-stats">
+                        <div class="completion-stat">
+                            <span class="stat-value" id="round-accuracy">0%</span>
+                            <span class="stat-label">Accuracy</span>
+                        </div>
+                        <div class="completion-stat">
+                            <span class="stat-value" id="cards-mastered">0</span>
+                            <span class="stat-label">Cards Mastered</span>
+                        </div>
+                        <div class="completion-stat">
+                            <span class="stat-value" id="total-rounds">1</span>
+                            <span class="stat-label">Rounds</span>
+                        </div>
+                    </div>
+                    
+                    <div class="completion-actions">
+                        <button id="next-round-btn" class="btn btn-primary">Next Round</button>
+                        <button id="finish-learn-btn" class="btn btn-success">Finish</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Review Screen -->
+        <div id="review-screen" class="screen">
+            <div class="header">
+                <button id="back-from-review" class="btn btn-secondary">← Back</button>
+                <h2 id="review-set-title">Review Flashcards</h2>
+            </div>
+            
+            <div class="learn-container">
+                <div class="review-progress">
+                    <span id="review-current">1</span> / <span id="review-total">0</span>
+                </div>
+                
+                <div class="flashcard-review" id="flashcard-review">
+                    <div class="flashcard-inner-review" id="flashcard-inner-review">
+                        <div class="flashcard-front-review">
+                            <div class="card-label-review">Term</div>
+                            <div class="card-content-review" id="review-term"></div>
+                            <div class="flip-hint-review">Click to flip</div>
+                        </div>
+                        <div class="flashcard-back-review">
+                            <div class="card-label-review">Definition</div>
+                            <div class="card-content-review" id="review-definition"></div>
+                            <div class="flip-hint-review">Click to flip</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="review-actions">
+                    <button id="prev-review-btn" class="btn btn-secondary">← Previous</button>
+                    <button id="shuffle-review-btn" class="btn btn-info">Shuffle</button>
+                    <button id="next-review-btn" class="btn btn-primary">Next →</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="renderer.js"></script>
+</body>
+</html>
